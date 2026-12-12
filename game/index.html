@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinder Sigil — a roguelike deckbuilder</title>
+<style>
+  html,body{margin:0;padding:0;background:#120d14;color:#f0e6d2;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+  #wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:8px;background:radial-gradient(ellipse at 50% 30%,#2a1a2e 0%,#120d14 70%)}
+  canvas{background:#1b1220;border:2px solid #6b4a3a;border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.7),0 0 90px rgba(255,120,60,.10);max-width:97vw;max-height:92vh}
+  #hint{font-size:13px;letter-spacing:.04em;color:#b8a88f;text-align:center}
+  #hint b{color:#ffb36b;font-weight:normal}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1024" height="720"></canvas>
+  <div id="hint"><b>Click</b> cards &amp; rooms &nbsp;·&nbsp; <b>1–5</b> play card &nbsp;·&nbsp; <b>E</b> end turn &nbsp;·&nbsp; <b>D</b> view deck &nbsp;·&nbsp; <b>M</b> map &nbsp;·&nbsp; <b>Q</b> potion</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
