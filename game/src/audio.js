@@ -1,13 +1,32 @@
 // Synthesised WebAudio SFX + a slow bell-and-drone loop. No assets.
 let ctx = null, master = null, musicTimer = null;
+let muted = false;
+const MASTER_VOLUME = 0.5;
+
 export function initAudio() {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
   try {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
-    master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination);
+    master = ctx.createGain();
+    master.gain.value = muted ? 0 : MASTER_VOLUME;
+    master.connect(ctx.destination);
     startMusic();
   } catch (e) { /* silent is fine */ }
 }
+
+// Mute toggle: flips (or, with a boolean argument, sets) the master gain
+// without tearing down the context or the music loop, so unmuting resumes
+// exactly where the drone left off. Returns the new muted state. Safe to
+// call before initAudio() — the choice is remembered and applied on init.
+export function toggleMute(force) {
+  muted = typeof force === 'boolean' ? force : !muted;
+  if (master && ctx) {
+    master.gain.setTargetAtTime(muted ? 0 : MASTER_VOLUME, ctx.currentTime, 0.02);
+  }
+  return muted;
+}
+export function isMuted() { return muted; }
+
 function tone(freq, dur, type, vol, slideTo) {
   if (!ctx) return;
   const o = ctx.createOscillator(), g = ctx.createGain();

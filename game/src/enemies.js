@@ -1,4 +1,4 @@
-// Enemy roster: 12 regulars, 3 elites, 1 boss. Each has a readable intent
+// Enemy roster: 13 regulars, 3 elites, 1 boss. Each has a readable intent
 // cycle (attack / defend / buff / debuff / summon) so the player can plan a
 // turn around the telegraphed move — the heart of a deckbuilder.
 export const ENEMIES = {
@@ -14,6 +14,10 @@ export const ENEMIES = {
   acolyte:  { name:'Ash Acolyte', hp:[30,38], art:'acolyte', hue:'#ffd166', moves:[{k:'heal',v:8},{k:'atk',v:8},{k:'def',v:8}] },
   hound:    { name:'Ember Hound', hp:[32,40], art:'hound', hue:'#ff9e57', moves:[{k:'atk',v:6,hits:2},{k:'atk',v:11},{k:'atk',v:6,hits:2}] },
   sentry:   { name:'Bronze Sentry', hp:[48,56], art:'sentry', hue:'#d9a441', moves:[{k:'def',v:12},{k:'atk',v:13},{k:'debuff',v:1}] },
+  // Penitent Scribe: a frail mid-run support that chips away with Weak
+  // before striking — punishes decks that ignore debuffs. Reuses the
+  // cultist silhouette so no new art is required.
+  scribe:   { name:'Penitent Scribe', hp:[26,34], art:'cultist', hue:'#8fd0c5', moves:[{k:'debuff',v:1},{k:'atk',v:6},{k:'atk',v:4,hits:2},{k:'def',v:7}] },
   // elites
   bellwether:{ name:'The Bellwether', hp:[96,110], art:'bellwether', hue:'#ff4d6d', elite:true, moves:[{k:'atk',v:12,hits:2},{k:'buff',v:3},{k:'atk',v:18},{k:'def',v:16}] },
   twinchoir: { name:'Twin Choir', hp:[88,100], art:'choir', hue:'#b18cff', elite:true, moves:[{k:'debuff',v:2},{k:'atk',v:9,hits:3},{k:'heal',v:12},{k:'atk',v:16}] },
@@ -22,8 +26,8 @@ export const ENEMIES = {
   bell:     { name:'THE DROWNED BELL', hp:[210,210], art:'boss', hue:'#ffd166', boss:true, moves:[{k:'atk',v:14,hits:2},{k:'debuff',v:2},{k:'atk',v:24},{k:'def',v:24},{k:'buff',v:3},{k:'atk',v:11,hits:3}] },
 };
 const EARLY = ['husk','cultist','imp','spider','jaw'];
-const MID = ['jaw','knight','wraith','hound','acolyte','imp','spider'];
-const LATE = ['knight','golem','brute','sentry','wraith','hound'];
+const MID = ['jaw','knight','wraith','hound','acolyte','imp','spider','scribe'];
+const LATE = ['knight','golem','brute','sentry','wraith','hound','scribe'];
 export function encounterFor(rng, floor, kind) {
   if (kind === 'boss') return ['bell'];
   if (kind === 'elite') return [rng.pick(['bellwether','twinchoir','furnaceman'])];

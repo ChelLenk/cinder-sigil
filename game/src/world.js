@@ -46,8 +46,26 @@ export function generateMap(rng) {
   const mid = kept.filter((n) => n.floor >= 4 && n.floor <= 11 && n.type === 'combat');
   if (mid.length && !kept.some((n) => n.type === 'shop')) rng.pick(mid).type = 'shop';
   if (mid.length && !kept.some((n) => n.type === 'elite')) rng.pick(mid).type = 'elite';
+  // guarantee a rest or shop in the back half (floors 8..FLOORS-2) so the
+  // player always has a chance to recover or spend before the boss climb;
+  // floor FLOORS-1 is already all rests, this covers the approach to it.
+  const backHalf = kept.filter((n) => n.floor >= 8 && n.floor <= FLOORS - 2);
+  if (backHalf.length && !backHalf.some((n) => n.type === 'rest' || n.type === 'shop')) {
+    const spare = backHalf.filter((n) => n.type === 'combat');
+    if (spare.length) rng.pick(spare).type = 'rest';
+  }
   for (const n of kept) n.y = 652 - (n.floor - 1) * 36;
   return kept;
+}
+// Node-count helpers: handy for map sanity checks, balance tests and any
+// future "rooms remaining" UI without re-walking the graph ad hoc.
+export function countNodes(nodes) {
+  return Array.isArray(nodes) ? nodes.length : 0;
+}
+export function countByType(nodes) {
+  const counts = {};
+  for (const n of nodes || []) counts[n.type] = (counts[n.type] || 0) + 1;
+  return counts;
 }
 export const EVENTS = [
   { title:'The Sunken Font', body:'Black water mirrors a face that is almost yours. Drink, or fill a vial?',

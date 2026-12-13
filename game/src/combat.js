@@ -74,6 +74,34 @@ export function cardCost(S, inst) {
   if (S.relics.includes('bellclapper') && S.cardsThisTurn === 2) return 0;
   return v.cost;
 }
+// Preview the damage a card would deal to one enemy, without mutating any
+// state — for tooltips / lethal checks. Mirrors playCard + damageEnemy:
+// Strength is added per hit, Vulnerable multiplies per hit (floored), and
+// the target's Block absorbs hits in order. Returns per-hit and total
+// figures; totalHpDamage is what actually reaches HP after Block.
+export function previewDamage(S, inst, target) {
+  const fx = cardView(inst).fx;
+  const hits = fx.dmg ? (fx.hits || 1) : 0;
+  let perHit = 0;
+  if (fx.blockAsDmg) perHit = S.block + S.str;
+  else if (fx.dmg) perHit = fx.dmg + S.str;
+  if (target && target.vuln > 0) perHit = Math.floor(perHit * 1.5);
+  const totalHits = fx.blockAsDmg ? 1 : hits;
+  let blockLeft = target ? target.block : 0;
+  let totalHpDamage = 0;
+  for (let h = 0; h < totalHits; h++) {
+    const blocked = Math.min(blockLeft, perHit);
+    blockLeft -= blocked;
+    totalHpDamage += perHit - blocked;
+  }
+  return {
+    perHit,
+    hits: totalHits,
+    total: perHit * totalHits,
+    totalHpDamage,
+    lethal: !!target && totalHpDamage >= target.hp,
+  };
+}
 export function playCard(S, handIdx, targetIdx) {
   const inst = S.hand[handIdx]; if (!inst) return false;
   const v = cardView(inst), fx = v.fx, cost = cardCost(S, inst);

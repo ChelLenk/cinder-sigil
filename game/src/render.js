@@ -158,7 +158,7 @@ export function drawTitle(ctx, S, t) {
   drawFigure(ctx, 512, 300, 1.5, '#ffd166', 'boss', 0);
   text(ctx, 'CINDER SIGIL', 512, 118, 64, COLORS.ember, 'center', true);
   text(ctx, 'a roguelike deckbuilder beneath the drowned chapel', 512, 162, 19, COLORS.dim);
-  wrap(ctx, 'Climb 15 floors of branching rooms. Draft a deck from 36 cards, read enemy intents, spend energy wisely, gather relics — and silence THE DROWNED BELL.',
+  wrap(ctx, 'Climb 15 floors of branching rooms. Draft a deck from 38 cards, read enemy intents, spend energy wisely, gather relics — and silence THE DROWNED BELL.',
        512, 478, 760, 24, 17, COLORS.ink);
   const bx = 392, by = 548;
   ctx.fillStyle = '#7a2e2e'; rr(ctx, bx, by, 240, 56, 14); ctx.fill();
@@ -166,7 +166,7 @@ export function drawTitle(ctx, S, t) {
   text(ctx, '▶  BEGIN THE CLIMB', 512, by + 28, 21, '#fff', 'center', true);
   S.boxes.push({ x: bx, y: by, w: 240, h: 56, action: 'begin' });
   text(ctx, 'Seed ' + S.seed + '  ·  daily seed by default  ·  ?seed=N for a custom run', 512, 640, 14, COLORS.dim);
-  text(ctx, 'Click cards & rooms · 1–5 play card · E end turn · D deck · M map', 512, 668, 14, COLORS.dim);
+  text(ctx, 'Click cards & rooms · 1–9 play card · E/Space end turn · Tab target · D deck · Q potion', 512, 668, 14, COLORS.dim);
 }
 export function drawMap(ctx, S, t) {
   backdrop(ctx, t); hud(ctx, S);
@@ -253,8 +253,11 @@ export function drawCombat(ctx, S, t) {
   ctx.fillStyle = '#7a2e2e'; rr(ctx, 884, 528, 124, 52, 12); ctx.fill();
   ctx.strokeStyle = COLORS.ember; ctx.lineWidth = 2.5; rr(ctx, 884, 528, 124, 52, 12); ctx.stroke();
   text(ctx, 'END TURN', 946, 546, 17, '#fff', 'center', true);
-  text(ctx, '(E)', 946, 566, 12, COLORS.dim);
+  text(ctx, '(E / Space)', 946, 566, 12, COLORS.dim);
   S.boxes.push({ x: 884, y: 528, w: 124, h: 52, action: 'endturn' });
+  // keyboard hints, tucked under the End Turn button so the hand stays clear
+  text(ctx, '1–9 play card · Tab target', 946, 604, 11.5, COLORS.dim);
+  text(ctx, 'Q potion · D deck', 946, 624, 11.5, COLORS.dim);
   text(ctx, S.log || '', 512, 478, 15.5, COLORS.ink);
   drawFloaters(ctx, S);
 }

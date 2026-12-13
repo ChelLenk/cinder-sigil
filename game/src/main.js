@@ -1,6 +1,7 @@
 // Cinder Sigil — game state, screen flow, input. A roguelike deckbuilder:
 // title → branching map → combat / shop / rest / event / treasure → reward →
-// … → boss. Keyboard: 1–5 play card, E end turn, D deck, M map, Q potion.
+// … → boss. Keyboard: 1–9 play card, E/Space end turn, Tab retarget,
+// D deck, Q potion, Esc close deck. Mouse clicks do everything too.
 import { START_HP, START_GOLD } from './config.js';
 import { makeRng, seedFromQuery } from './random.js';
 import { starterDeck, rewardPool, RELICS, POTIONS } from './cards.js';
@@ -167,11 +168,13 @@ window.addEventListener('keydown', (ev) => {
   initAudio();
   const k = ev.key.toLowerCase();
   if (k === 'd') { S.showDeck = !S.showDeck; return; }
-  if (S.showDeck) { S.showDeck = false; return; }
-  if (S.screen === 'title' && (k === 'enter' || k === ' ')) handleAction({ action: 'begin' });
-  else if (S.screen === 'combat') {
+  if (S.showDeck) { S.showDeck = false; return; } // any key (incl. Esc) closes the deck overlay
+  if (S.screen === 'title' && (k === 'enter' || k === ' ')) {
+    ev.preventDefault(); // keep Space from scrolling the page
+    handleAction({ action: 'begin' });
+  } else if (S.screen === 'combat') {
     if (k >= '1' && k <= '9') { const i = Number(k) - 1; if (S.hand[i]) playCard(S, i, S.target); }
-    else if (k === 'e') endTurn(S);
+    else if (k === 'e' || k === ' ') { ev.preventDefault(); endTurn(S); }
     else if (k === 'q' && S.potions.length) usePotion(S, 0);
     else if (k === 'tab') { ev.preventDefault();
       const alive = S.enemies.map((e, i) => e.dead ? -1 : i).filter((i) => i >= 0);

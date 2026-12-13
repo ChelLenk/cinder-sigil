@@ -1,4 +1,4 @@
-// The card pool: 36 original cards across three archetypes that interlock —
+// The card pool: 38 original cards across three archetypes that interlock —
 // Ember (burn/poison ticks + vulnerable), Aegis (block that becomes damage),
 // and Echo (draw, energy and replaying cheap cards). `fx` is interpreted by
 // combat.js; `up` overrides fields when the card is upgraded at a rest site.
@@ -37,6 +37,9 @@ export const CARDS = [
   { id:'thorns', name:'Briar Coat', type:'power', rarity:'uncommon', cost:1, fx:{thorns:3}, up:{fx:{thorns:5}}, text:'Gain 3 Thorns.', upText:'Gain 5 Thorns.', art:'briar' },
   { id:'toxic', name:'Toxic Bloom', type:'skill', rarity:'uncommon', cost:1, fx:{poison:6}, up:{fx:{poison:9}}, text:'Apply 6 Poison.', upText:'Apply 9 Poison.', art:'bloom' },
   { id:'greed', name:'Gilded Cut', type:'attack', rarity:'uncommon', cost:1, fx:{dmg:9,gainGold:12}, up:{fx:{dmg:12,gainGold:18}}, text:'Deal 9 damage. Gain 12 gold.', upText:'Deal 12 damage. Gain 18 gold.', art:'coin' },
+  // Aegis/Echo bridge: block that also softens the incoming hit, priced
+  // like Riposte's 6+6 split but defensive, so it never outclasses Brace.
+  { id:'cinderveil', name:'Cinder Veil', type:'skill', rarity:'uncommon', cost:1, fx:{block:7,weak:1}, up:{fx:{block:9,weak:2}}, text:'Gain 7 Block. Apply 1 Weak.', upText:'Gain 9 Block. Apply 2 Weak.', art:'ash' },
   // rare
   { id:'execution', name:'Final Toll', type:'attack', rarity:'rare', cost:3, fx:{dmg:32}, up:{fx:{dmg:42}}, text:'Deal 32 damage. The bell tolls once.', upText:'Deal 42 damage. The bell tolls once.', art:'bell' },
   { id:'immolate', name:'Immolate', type:'attack', rarity:'rare', cost:2, fx:{dmg:18,aoe:true,exhaust:true}, up:{fx:{dmg:24,aoe:true,exhaust:true}}, text:'Deal 18 damage to ALL enemies. Exhaust.', upText:'Deal 24 damage to ALL enemies. Exhaust.', art:'flame' },
@@ -46,6 +49,10 @@ export const CARDS = [
   { id:'perfect', name:'Perfect Guard', type:'skill', rarity:'rare', cost:1, fx:{block:10,retain:true}, up:{fx:{block:14,retain:true}}, text:'Gain 10 Block. Retain Block next turn.', upText:'Gain 14 Block. Retain Block next turn.', art:'wall' },
   { id:'storm', name:'Sigil Storm', type:'attack', rarity:'rare', cost:2, fx:{dmg:5,hits:5,aoe:false}, up:{fx:{dmg:6,hits:5}}, text:'Deal 5 damage 5 times.', upText:'Deal 6 damage 5 times.', art:'bolt' },
   { id:'secondwind', name:'Second Wind', type:'skill', rarity:'rare', cost:1, fx:{energy:1,draw:3,exhaust:true}, up:{fx:{energy:2,draw:3,exhaust:true}}, text:'Gain 1 Energy. Draw 3 cards. Exhaust.', upText:'Gain 2 Energy. Draw 3 cards. Exhaust.', art:'echo' },
+  // Ember finisher that rewards a poisoned target without scaling past
+  // Final Toll: flat damage plus a fresh poison stack, exhausting so the
+  // burst is once per combat.
+  { id:'ashenrequiem', name:'Ashen Requiem', type:'attack', rarity:'rare', cost:2, fx:{dmg:14,poison:4,vuln:1,exhaust:true}, up:{fx:{dmg:18,poison:6,vuln:2,exhaust:true}}, text:'Deal 14 damage. Apply 4 Poison and 1 Vulnerable. Exhaust.', upText:'Deal 18 damage. Apply 6 Poison and 2 Vulnerable. Exhaust.', art:'sigil' },
 ];
 export const CARD_BY_ID = Object.fromEntries(CARDS.map((c) => [c.id, c]));
 export function starterDeck() {

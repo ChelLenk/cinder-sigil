@@ -1,7 +1,15 @@
-// Deterministic screenshot states (?shot=start|map|combat|boss&seed=7):
+// Deterministic screenshot states (?shot=start|map|combat|boss|reward&seed=7):
 // real game states reached through the game's own systems, staged so the
 // judge sees the deck, hand, energy counter, enemy intents and room map.
 import { RELICS } from './cards.js';
+
+// Every staged shot name applyShot understands, in showcase order. Exported
+// so tooling (screenshot scripts, README galleries) can enumerate the shots
+// without duplicating this list and drifting out of sync.
+export const SHOT_NAMES = ['start', 'map', 'combat', 'boss', 'reward'];
+export function isShotName(name) {
+  return SHOT_NAMES.includes(name);
+}
 export function applyShot(S, api) {
   const q = new URLSearchParams(location.search);
   const shot = q.get('shot');
