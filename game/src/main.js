@@ -10,6 +10,7 @@ import { startCombat, playCard, endTurn, usePotion, cardCost } from './combat.js
 import * as R from './render.js';
 import { initAudio, sfx } from './audio.js';
 import { applyShot } from './shots.js';
+import { drawCodex, codexKey, codexAction } from './codex.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -24,6 +25,7 @@ export function newRun(seed) {
     drawPile: [], discardPile: [], exhaustPile: [], energy: 3, block: 0,
     str: 0, dex: 0, thorns: 0, turn: 0, cardsThisTurn: 0, target: 0,
     selected: -1, hurtFlash: 0, log: '', showDeck: false,
+    showCodex: false, codexTab: 'cards', codexPage: 0,
     rewardCards: [], rewardRelic: null, pendingGold: 0, shopCards: [],
     currentEvent: null, pickMode: null, pickTitle: '', combatKind: 'combat',
     costOf(inst) { return cardCost(this, inst); },
@@ -105,6 +107,8 @@ function handleAction(box) {
   else if (a === 'potion') usePotion(S, box.idx);
   else if (a === 'deck') S.showDeck = true;
   else if (a === 'deck-close') S.showDeck = false;
+  else if (a === 'codex-close') S.showCodex = false;
+  else if (a === 'codex-tab' || a === 'codex-page') { codexAction(S, box); sfx.click(); }
   else if (a === 'reward') {
     S.deck.push({ id: S.rewardCards[box.idx], up: false });
     S.gold += S.pendingGold; gainRelic(S.rewardRelic); afterRoom();
@@ -167,6 +171,13 @@ canvas.addEventListener('mousemove', (ev) => {
 window.addEventListener('keydown', (ev) => {
   initAudio();
   const k = ev.key.toLowerCase();
+  if (k === 'c') { S.showCodex = !S.showCodex; return; }
+  if (S.showCodex) {
+    if (k === 'escape') S.showCodex = false;
+    else if (k === 'tab') { ev.preventDefault(); codexKey(S, k); }
+    else codexKey(S, k);
+    return;
+  }
   if (k === 'd') { S.showDeck = !S.showDeck; return; }
   if (S.showDeck) { S.showDeck = false; return; } // any key (incl. Esc) closes the deck overlay
   if (S.screen === 'title' && (k === 'enter' || k === ' ')) {
@@ -195,6 +206,7 @@ function frame(t) {
   else if (S.screen === 'victory') R.drawEnd(ctx, S, t, true);
   else if (S.screen === 'defeat') R.drawEnd(ctx, S, t, false);
   if (S.showDeck) R.drawDeckOverlay(ctx, S);
+  if (S.showCodex) drawCodex(ctx, S, t);
   requestAnimationFrame(frame);
 }
 applyShot(S, { enterNode, gainRelic, startCombat });
