@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cinder Sigil — a roguelike deckbuilder beneath a drowned chapel. Climb 15 floors of branching rooms, draft a 36-card deck, read enemy intents, and silence the Drowned Bell.">
+<meta name="theme-color" content="#120d14">
 <title>Cinder Sigil — a roguelike deckbuilder</title>
 <style>
   html,body{margin:0;padding:0;background:#120d14;color:#f0e6d2;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
@@ -14,8 +16,8 @@
 </head>
 <body>
 <div id="wrap">
-  <canvas id="game" width="1024" height="720"></canvas>
-  <div id="hint"><b>Click</b> cards &amp; rooms &nbsp;·&nbsp; <b>1–5</b> play card &nbsp;·&nbsp; <b>E</b> end turn &nbsp;·&nbsp; <b>D</b> view deck &nbsp;·&nbsp; <b>M</b> map &nbsp;·&nbsp; <b>Q</b> potion</div>
+  <canvas id="game" width="1024" height="720" role="img" aria-label="Cinder Sigil game canvas: a roguelike deckbuilder. Click cards and rooms, or use keys 1 to 9 to play a card, E or Space to end turn, Tab to target, D to view deck, Q for a potion."></canvas>
+  <div id="hint"><b>Click</b> cards &amp; rooms &nbsp;·&nbsp; <b>1–9</b> play card &nbsp;·&nbsp; <b>E / Space</b> end turn &nbsp;·&nbsp; <b>D</b> view deck &nbsp;·&nbsp; <b>Tab</b> target &nbsp;·&nbsp; <b>Q</b> potion</div>
 </div>
 <script type="module" src="./src/main.js"></script>
 </body>
