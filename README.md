@@ -62,6 +62,7 @@ mirror the same actions in combat, so either hand can drive the climb.
 | `Tab` | Cycle the targeted enemy |
 | `Q` | Drink the first potion on your belt |
 | `D` | Toggle the deck/relic overlay |
+| `C` | Open the Codex (all cards, relics, enemies + strategy guide; ←/→ pages, Tab switches tab) |
 | `Esc` (or any key) | Close the deck overlay |
 | `Enter` / `Space` | Begin the climb from the title screen |
 
