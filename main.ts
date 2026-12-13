@@ -1,12 +1,25 @@
 // Cinder Sigil — the hand-in program (Node 22, standard library only).
-// A complete roguelike deckbuilder in game/: branching room map, turn-based
-// card combat with enemy intents and an energy counter, a 36-card pool with
-// upgrades, relics, potions, shops, rests, events, elites and a final boss.
-// Plain static files, no network, no assets — art drawn in code, sound
-// synthesised with WebAudio. This program copies game/ and screenshots/ to
-// /output and writes dossier.json with the vendored make.fun library.
-// Serve locally with `node serve.ts`, open http://localhost:8080.
-// Outside the grader: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+//
+// What this is: a complete roguelike deckbuilder in game/ — branching room
+// map, turn-based card combat with enemy intents and an energy counter, a
+// 36-card pool with upgrades, relics, potions, shops, rests, events, elites
+// and a final boss. Plain static files, no network, no assets — art drawn
+// in code, sound synthesised with WebAudio.
+//
+// How to run:
+//   Play the game:      node serve.ts        then open http://localhost:8080
+//                       (or just open game/index.html in a desktop browser;
+//                        add ?seed=N for a custom run, daily seed by default)
+//   Build the hand-in:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+//                       This copies game/ and screenshots/ into the output
+//                       directory and writes dossier.json there with the
+//                       vendored make.fun library (vendor/makefun-game.ts).
+//                       In the grader, MAKEFUN_OUTPUT_DIR is unset and the
+//                       output directory defaults to /output.
+//   If the dossier is refused, this program prints every refusal (each path
+//   with the cap it is over) to stderr and exits 1 — run it locally as above
+//   to read that report before submitting, since the grader keeps a run's
+//   output from you.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';

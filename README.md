@@ -38,6 +38,33 @@ shops sell cards/potions and card removal, mystery rooms gamble, confess
 and offer cards to the fire. Death ends the run; the seed (daily by
 default, `?seed=N` for a custom run) determines map, shuffles and rewards.
 
+## Controls
+
+Everything is playable with the mouse alone; the keyboard shortcuts below
+mirror the same actions in combat, so either hand can drive the climb.
+
+**Mouse**
+
+- Click a glowing room on the map to travel there.
+- Click a card in your hand to play it on the targeted enemy (the one with
+  the ember ring under it); click another enemy to retarget first.
+- Click **END TURN**, a potion icon in the top bar, or the deck counter
+  (top bar) to end your turn, drink that potion, or inspect your deck.
+- Click reward cards, shop stock, rest/event/treasure choices, and cards in
+  the upgrade/remove picker to choose them.
+
+**Keyboard**
+
+| Key | Action |
+| --- | --- |
+| `1`–`9` | Play the hand card in that slot (slots are numbered under the cards) |
+| `E` or `Space` | End turn |
+| `Tab` | Cycle the targeted enemy |
+| `Q` | Drink the first potion on your belt |
+| `D` | Toggle the deck/relic overlay |
+| `Esc` (or any key) | Close the deck overlay |
+| `Enter` / `Space` | Begin the climb from the title screen |
+
 ## What's inside
 
 - **A 36-card pool in three interlocking archetypes** — Ember (Poison,
@@ -60,7 +87,7 @@ default, `?seed=N` for a custom run) determines map, shuffles and rewards.
 ## Files
 
 - `game/index.html` — the page; `game/src/` — one job per file:
-  `config.js` (tuning), `random.js` (seeded RNG), `cards.js` (36 cards,
+  `config.js` (tuning), `random.js` (seeded RNG), `cards.js` (38 cards,
   relics, potions), `enemies.js` (roster + intents), `world.js` (map +
   events), `combat.js` (turn engine), `render.js` (canvas UI),
   `audio.js` (synth music + SFX), `shots.js` (screenshot scenes),
